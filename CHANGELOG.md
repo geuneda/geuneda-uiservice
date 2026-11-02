@@ -4,6 +4,11 @@
 형식은 [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)를 기반으로 하며
 이 프로젝트는 [Semantic Versioning](http://semver.org/spec/v2.0.0.html)을 준수합니다.
 
+## [3.3.2] - 2026-11-03
+
+**수정**:
+- `TryGetUi` 가 호출마다 열거자를 박싱해 GC 를 할당하던 문제를 수정했습니다. 표시 중인 프레젠터를 매 프레임 조회하는 게임에서 프레임당 수백 바이트가 쌓였습니다.
+
 ## [3.3.1] - 2026-10-31
 
 **수정**:

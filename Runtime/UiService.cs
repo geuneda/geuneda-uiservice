@@ -677,8 +677,10 @@ namespace Geuneda.UiService
 		{
 			if (_uiPresenters.TryGetValue(type, out var instances))
 			{
-				foreach (var instance in instances)
+				// 매 프레임 불릴 수 있다. IList 를 foreach 로 돌면 열거자를 박싱해 할당한다
+				for (var i = 0; i < instances.Count; i++)
 				{
+					var instance = instances[i];
 					if (instance.Address == address)
 					{
 						presenter = instance.Presenter;
