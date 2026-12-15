@@ -159,6 +159,56 @@ public class SettingsPresenter : UiPresenter
 
 `UiToolkitPanelRendererFeature` 는 `Document` 대신 `Panel`(`PanelRenderer`)을 노출하는 점만 다르고 `Root`, `AddVisualTreeAttachedListener`, `RemoveVisualTreeAttachedListener` 사용법은 같습니다. 서비스의 레이어 정렬은 `PanelRenderer.sortingOrder` 에도 적용됩니다(v1.3.2).
 
+### UI Toolkit 반복 연출
+
+USS 에는 `@keyframes` 가 없어 빛남, 맥동, 회전처럼 계속 도는 연출을 USS 만으로 만들 수 없습니다. `UiToolkitMotion` 은 클래스를 주기적으로 붙였다 떼어 USS 전환을 반복시킵니다. 시간은 요소의 첫 `transition-duration` 에서 읽으므로 C# 에 시간 값을 두지 않습니다.
+
+```css
+.quest-glow {
+    opacity: 0.25;
+    transition-property: opacity;
+    transition-duration: 800ms;
+}
+
+.quest-glow.geuneda-loop--on {
+    opacity: 1;
+}
+
+.gold-chip {
+    transition-property: scale;
+    transition-duration: 175ms;
+}
+
+.gold-chip.geuneda-pulse--on {
+    scale: 1.16 1.16;
+}
+```
+
+```xml
+<ui:VisualElement class="quest-glow geuneda-loop" />
+```
+
+```csharp
+protected override void OnInitialized()
+{
+    _toolkitFeature.AddVisualTreeAttachedListener(UiToolkitMotion.BindLoops);
+}
+
+private void OnGoldChanged()
+{
+    UiToolkitMotion.Pulse(_goldChip);
+}
+```
+
+- 반복 대상은 `geuneda-loop` 클래스를 붙인 요소입니다. `BindLoops(root)` 가 `root` 와 그 아래에서 찾아 `transition-duration` 마다 `geuneda-loop--on` 을 붙였다 뗍니다. 왕복 한 번은 그 시간의 두 배입니다.
+- `BindLoops` 는 여러 번 불러도 요소마다 반복기가 하나입니다. 그래서 `AddVisualTreeAttachedListener` 에 그대로 등록해도 됩니다. 나중에 만든 요소(목록 행 등)는 그 요소를 넘겨 다시 부릅니다.
+- `geuneda-loop` 와 `geuneda-loop--turn` 은 `BindLoops` 를 부르기 전에 붙이고 그 뒤에는 바꾸지 않습니다. 바인딩한 요소에 `ClearClassList()` 를 쓰지 않습니다. 반복기는 요소에 남고 바인딩 표시만 지워져서, 다시 `BindLoops` 를 부르면 반복기가 둘이 됩니다. 재사용하는 행은 상태 클래스만 하나씩 붙였다 뗍니다. 반복을 멈추려면 요소를 숨기거나 시간을 0 으로 만드는 클래스를 붙입니다.
+- `geuneda-loop--turn` 을 함께 붙이면 한 방향으로만 돕니다(회전). 한 주기가 끝나면 `geuneda-loop--reset` 을 한 프레임 붙이고 처음 값으로 되돌립니다. 되돌아갈 때 전환이 보이지 않도록 USS 에 `.rays.geuneda-loop--reset { transition-duration: 0s; }` 규칙을 둡니다.
+- 요소가 `display: none` 이거나 `visibility: hidden` 이거나 `transition-duration` 이 0 이면 반복기는 클래스를 떼고 쉬고, 0.25초마다 다시 확인합니다. `display` 는 상속되지 않습니다. 부모를 `display: none` 으로 숨기는 상태가 있으면 반복 요소도 숨기는 USS 규칙을 둡니다.
+- 움직임 끄기는 시간 변수를 0s 로 바꾸는 클래스 하나로 처리합니다. 반복기와 `Pulse` 가 0 을 읽고 멈춥니다.
+- `Pulse(element)` 는 `geuneda-pulse--on` 을 붙였다가 `transition-duration` 뒤에 뗍니다. 붙어 있는 동안 다시 부르면 합쳐집니다.
+- 패널에서 떼인 요소의 반복은 멈추고 다시 붙으면 이어집니다. `UIDocument` 가 요소를 새로 만들면 새 요소에 `BindLoops` 를 다시 부릅니다(리스너가 해 줍니다).
+
 ### 커스텀 피처
 
 ```csharp

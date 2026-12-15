@@ -306,6 +306,21 @@ Unity 6000.5 이상(`#if UNITY_6000_5_OR_NEWER`). `[RequireComponent(typeof(Pane
 | `void AddVisualTreeAttachedListener(UnityAction<VisualElement> callback)` | `PanelRenderer` 리로드마다 호출. 루트가 있으면 즉시 호출 |
 | `void RemoveVisualTreeAttachedListener(UnityAction<VisualElement> callback)` | 등록 해제 |
 
+### UiToolkitMotion (static class)
+
+프레젠터 피처가 아닌 정적 헬퍼입니다. 클래스를 주기적으로 붙였다 떼어 USS 전환을 반복과 튐으로 만듭니다. 사용법은 [핵심 개념의 UI Toolkit 반복 연출](core-concepts.md#ui-toolkit-반복-연출)을 봅니다.
+
+| 멤버 | 설명 |
+|------|------|
+| `static void BindLoops(VisualElement root)` | `root` 와 그 아래에서 `geuneda-loop` 요소를 찾아 반복기를 붙임. 여러 번 불러도 요소마다 하나. 바인딩한 요소에는 `ClearClassList()` 를 쓰지 않음(반복기가 겹침) |
+| `static void Pulse(VisualElement element)` | `geuneda-pulse--on` 을 붙였다가 `transition-duration` 뒤에 뗌. 이미 붙어 있거나 시간이 0 이면 아무것도 하지 않음 |
+| `static long DurationMs(VisualElement element)` | 요소의 첫 `transition-duration`(밀리초). 값이 없으면 0 |
+| `const string LoopClass` | `geuneda-loop`. 반복 대상 표시 |
+| `const string LoopTurnClass` | `geuneda-loop--turn`. 함께 붙이면 한 방향 반복 |
+| `const string LoopOnClass` | `geuneda-loop--on`. 반복기가 붙였다 떼는 상태 |
+| `const string LoopResetClass` | `geuneda-loop--reset`. 한 방향 반복이 처음으로 되돌아가는 한 프레임 동안 붙는 상태 |
+| `const string PulseOnClass` | `geuneda-pulse--on`. `Pulse` 가 붙였다 떼는 상태 |
+
 ---
 
 ## 설정 타입

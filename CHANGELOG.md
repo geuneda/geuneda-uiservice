@@ -4,6 +4,15 @@
 형식은 [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)를 기반으로 하며
 이 프로젝트는 [Semantic Versioning](http://semver.org/spec/v2.0.0.html)을 준수합니다.
 
+## [3.4.0] - 2026-12-15
+
+**추가**:
+- 정적 헬퍼 `UiToolkitMotion` 을 추가했습니다. USS 에는 `@keyframes` 가 없어 빛남·맥동·회전처럼 계속 도는 연출을 USS 만으로 만들 수 없습니다. 이 헬퍼가 클래스를 주기적으로 붙였다 떼어 USS 전환을 반복시킵니다.
+  - `BindLoops(root)`: `geuneda-loop` 클래스가 붙은 요소에 `transition-duration` 마다 `geuneda-loop--on` 을 붙였다 뗍니다. `geuneda-loop--turn` 을 함께 붙이면 한 방향으로만 돌고, 한 주기가 끝나면 `geuneda-loop--reset` 을 한 프레임 붙여 처음 값으로 되돌립니다. 여러 번 불러도 요소마다 반복기는 하나입니다.
+  - `Pulse(element)`: `geuneda-pulse--on` 을 붙였다가 `transition-duration` 뒤에 뗍니다. 이미 붙어 있는 동안의 호출은 합쳐집니다.
+  - `DurationMs(element)`: 요소의 첫 `transition-duration` 을 밀리초로 돌려줍니다. 시간 값은 USS 에만 둡니다.
+  - 요소가 `display: none` 이거나 `visibility: hidden` 이거나 시간이 0 이면 반복기는 클래스를 떼고 쉽니다. 패널에서 떼인 요소는 멈추고 다시 붙으면 이어집니다.
+
 ## [3.3.2] - 2026-11-03
 
 **수정**:

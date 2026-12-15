@@ -88,6 +88,7 @@ Package Manager 의 `+` > `Add package from git URL` 에 위 URL 을 넣어도 �
 | UI 세트 | 여러 프레젠터를 묶어 `OpenUiSetAsync`, `CloseAllUiSet`, `UnloadUiSet` 으로 일괄 처리 |
 | 다중 인스턴스 | `UiInstanceId`(타입 + 인스턴스 주소)로 같은 프레젠터 타입을 여러 개 띄움 |
 | 피처 | `PresenterFeatureBase` 컴포넌트를 프리팹에 붙여 동작을 확장. `TimeDelayFeature`, `AnimationDelayFeature`, `UiToolkitPresenterFeature`, `UiToolkitPanelRendererFeature`(Unity 6.5+) 기본 제공. URP 가 있으면 `UiCameraStackFeature`(카메라 스택), `UiBackdropBlurPresenterFeature`(뒤 배경 흐림, Renderer 에셋에 `UiBackdropBlurRendererFeature` 필요) 추가 |
+| UI Toolkit 반복 연출 | `UiToolkitMotion` 이 클래스를 주기적으로 붙였다 떼어 USS 전환을 반복(`geuneda-loop`)과 튐(`Pulse`)으로 만듦. USS 에 `@keyframes` 가 없는 것을 메움. 시간은 USS 의 `transition-duration` 에서 읽음 |
 | 에셋 로더 | `IUiAssetLoader` 구현을 `UiService` 생성자에 주입. `AddressablesUiAssetLoader`(기본), `ResourcesUiAssetLoader`, `PrefabRegistryUiAssetLoader` 기본 제공 |
 | 헬퍼 뷰 | `Geuneda.UiService.Views` 의 `SafeAreaHelperView`, `NonDrawingView`, `AdjustScreenSizeFitterView`, `InteractableTextView` |
 | 에디터 도구 | `Tools > UI Service` 메뉴의 `Select UiConfigs`, `Layer Visualizer`, `Presenter Manager` |
